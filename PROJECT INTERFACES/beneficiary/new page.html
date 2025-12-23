@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>يد العون - صفحة المتبرعين</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2E8B57;
+            --secondary: #4682B4;
+            --accent: #FF7F50;
+            --light: #F8F9FA;
+            --dark: #2C3E50;
+            --success: #27AE60;
+            --warning: #F39C12;
+            --danger: #E74C3C;
+            --gradient: linear-gradient(135deg, #2E8B57 0%, #4682B4 100%);
+            --gradient-light: linear-gradient(135deg, rgba(46, 139, 87, 0.1) 0%, rgba(70, 130, 180, 0.1) 100%);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.12);
+            --transition: all 0.4s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'El Messiri', sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 5px 15px rgba(46, 139, 87, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(46, 139, 87, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-large {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 10rem 0 5rem;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Beneficiary Dashboard */
+        .beneficiary-dashboard {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .dashboard-header h2 {
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .dashboard-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 5px;
+            background: var(--gradient);
+            border-radius: 5px;
+        }
+
+        .dashboard-header p {
+            color: var(--dark);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        .dashboard-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .dashboard-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .dashboard-section:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--gradient-light);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        /* Campaigns Grid */
+        .campaigns-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .campaign-card {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .campaign-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .campaign-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .campaign-title {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .campaign-category {
+            background: rgba(46, 139, 87, 0.1);
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .campaign-description {
+            color: var(--dark);
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .campaign-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding: 1rem 0;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .campaign-stat {
+            text-align: center;
+        }
+
+        .campaign-stat .number {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .campaign-stat .label {
+            font-size: 0.8rem;
+            color: var(--dark);
+            opacity: 0.7;
+        }
+
+        .campaign-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        /* Request Form */
+        .request-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%232E8B57' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 1rem center;
+            background-size: 16px;
+        }
+
+        .form-help {
+            font-size: 0.85rem;
+            color: var(--dark);
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+
+        /* Status Messages */
+        .status-message {
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+
+        .status-success {
+            background: rgba(39, 174, 96, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+
+        .status-error {
+            background: rgba(231, 76, 60, 0.1);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 7rem 0;
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .cta::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-transparent {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-transparent:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 5rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.8rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: #b0b7c3;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-right: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b0b7c3;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .dashboard-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero-buttons, .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta h2 {
+                font-size: 2.3rem;
+            }
+            
+            .dashboard-section {
+                padding: 1.5rem;
+            }
+            
+            .campaign-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .campaign-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .auth-buttons {
+                display: none;
+            }
+            
+            .hero {
+                padding: 8rem 0 3rem;
+            }
+            
+            .dashboard-header h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-hands-helping"></i>
+                    <span>يد العون</span>
+                </div>
+                
+                <ul class="nav-links">
+                    <li><a href="home.html" ><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="donation-tracking.html" ><i class="fas fa-chart-line"></i> تتبع التبرعات</a></li>
+                    <li><a href="create-campaign.html" class="active"><i class="fas fa-plus-circle"></i> إنشاء حملة</a></li>
+                    <li><a href="advertisements.html"><i class="fas fa-ad"></i> الإعلانات</a></li>
+                </ul>
+                
+                <div class="auth-buttons">
+                    <a href="#" class="btn btn-outline"><i class="fas fa-user"></i> حسابي</a>
+                    <a href="#" class="btn btn-primary"><i class="fas fa-plus"></i> تبرع جديد</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>منصة المتبرعين</h1>
+                <p>استعرض الحملات الخيرية المتاحة أو قدم طلبك الخاص للحصول على المساعدة</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficiary Dashboard -->
+    <section class="beneficiary-dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>لوحة المتبرعين</h2>
+                <p>مرحباً بك في منصة يد العون للمتبرعين. يمكنك استعراض الحملات المتاحة أو تقديم طلب مساعدة جديد</p>
+            </div>
+            
+            <div class="dashboard-content">
+                <!-- Available Campaigns Section -->
+                <div class="dashboard-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        الحملات الخيرية المتاحة
+                    </h3>
+                    
+                    <div class="campaigns-grid">
+                        <!-- Campaign 1 -->
+                        <div class="campaign-card">
+                            <div class="campaign-header">
+                                <div>
+                                    <h4 class="campaign-title">دعم الأسر المتعففة</h4>
+                                    <span class="campaign-category">إغاثة</span>
+                                </div>
+                                <div class="campaign-status">
+                                    <span class="status-badge active">نشط</span>
+                                </div>
+                            </div>
+                            <p class="campaign-description">حملة تهدف إلى تقديم الدعم المالي والعيني للأسر المتعففة والمحتاجة في مختلف المناطق.</p>
+                            
+                            <div class="campaign-stats">
+                                <div class="campaign-stat">
+                                    <span class="number">245</span>
+                                    <span class="label">مستفيد</span>
+                                </div>
+                                <div class="campaign-stat">
+                                    <span class="number">75%</span>
+                                    <span class="label">مكتمل</span>
+                                </div>
+                                <div class="campaign-stat">
+                                    <span class="number">15</span>
+                                    <span class="label">يوم متبقي</span>
+                                </div>
+                            </div>
+                            
+                            <div class="campaign-actions">
+                                <button class="btn btn-primary" style="flex: 1;">
+                                    <i class="fas fa-file-alt"></i> التقديم على الحملة
+                                </button>
+                                <button class="btn btn-outline">
+                                    <i class="fas fa-info-circle"></i> التفاصيل
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Campaign 2 -->
+                        <div class="campaign-card">
+                            <div class="campaign-header">
+                                <div>
+                                    <h4 class="campaign-title">تعليم الأيتام</h4>
+                                    <span class="campaign-category">تعليم</span>
+                                </div>
+                                <div class="campaign-status">
+                                    <span class="status-badge active">نشط</span>
+                                </div>
+                            </div>
+                            <p class="campaign-description">مشروع يهدف إلى توفير التعليم والقرطاسية والزي المدرسي للأطفال الأيتام والمحتاجين.</p>
+                            
+                            <div class="campaign-stats">
+                                <div class="campaign-stat">
+                                    <span class="number">128</span>
+                                    <span class="label">مستفيد</span>
+                                </div>
+                                <div class="campaign-stat">
+                                    <span class="number">60%</span>
+                                    <span class="label">مكتمل</span>
+                                </div>
+                                <div class="campaign-stat">
+                                    <span class="number">30</span>
+                                    <span class="label">يوم متبقي</span>
+                                </div>
+                            </div>
+                            
+                            <div class="campaign-actions">
+                                <button class="btn btn-primary" style="flex: 1;">
+                                    <i class="fas fa-file-alt"></i> التقديم على الحملة
+                                </button>
+                                <button class="btn btn-outline">
+                                    <i class="fas fa-info-circle"></i> التفاصيل
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Campaign 3 -->
+                        <div class="campaign-card">
+                            <div class="campaign-header">
+                                <div>
+                                    <h4 class="campaign-title">الرعاية الصحية للمسنين</h4>
+                                    <span class="campaign-category">صحة</span>
+                                </div>
+                                <div class="campaign-status">
+                                    <span class="status-badge active">نشط</span>
+                                </div>
+                            </div>
+                            <p class="campaign-description">مبادرة لتقديم الرعاية الصحية والأدوية للمسنين غير القادرين على تحمل تكاليف العلاج.</p>
+                            
+                            <div class="campaign-stats">
+                                <div class="campaign-stat">
+                                    <span class="number">89</span>
+                                    <span class="label">مستفيد</span>
+                                </div>
+                                <div class="campaign-stat">
+                                    <span class="number">40%</span>
+                                    <span class="label">مكتمل</span>
+                                </div>
+                                <div class="campaign-stat">
+                                    <span class="number">45</span>
+                                    <span class="label">يوم متبقي</span>
+                                </div>
+                            </div>
+                            
+                            <div class="campaign-actions">
+                                <button class="btn btn-primary" style="flex: 1;">
+                                    <i class="fas fa-file-alt"></i> التقديم على الحملة
+                                </button>
+                                <button class="btn btn-outline">
+                                    <i class="fas fa-info-circle"></i> التفاصيل
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Request Assistance Section -->
+                <div class="dashboard-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-edit"></i>
+                        تقديم طلب مساعدة جديد
+                    </h3>
+                    
+                    <div id="successMessage" class="status-message status-success">
+                        <i class="fas fa-check-circle"></i> تم تقديم طلبك بنجاح! سيتم مراجعته من قبل الإدارة وسيتم التواصل معك قريباً.
+                    </div>
+                    
+                    <div id="errorMessage" class="status-message status-error">
+                        <i class="fas fa-exclamation-circle"></i> يرجى ملء جميع الحقول المطلوبة بشكل صحيح.
+                    </div>
+                    
+                    <form class="request-form" id="assistanceRequestForm">
+                        <div class="form-group">
+                            <label class="form-label" for="requestType">نوع المساعدة المطلوبة</label>
+                            <select class="form-control form-select" id="requestType" required>
+                                <option value="">اختر نوع المساعدة</option>
+                                <option value="financial">مساعدة مالية</option>
+                                <option value="food">مساعدات غذائية</option>
+                                <option value="medical">مساعدة طبية</option>
+                                <option value="educational">مساعدة تعليمية</option>
+                                <option value="housing">مساعدة سكنية</option>
+                                <option value="other">مساعدة أخرى</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="requestTitle">عنوان الطلب</label>
+                            <input type="text" class="form-control" id="requestTitle" placeholder="أدخل عنواناً موجزاً لطلبك" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="requestDescription">وصف الحالة</label>
+                            <textarea class="form-control" id="requestDescription" placeholder="صف حالتك بالتفصيل واحتياجاتك المحددة" required></textarea>
+                            <div class="form-help">يرجى تقديم وصف مفصل لحالتك لمساعدتنا في فهم احتياجاتك بشكل أفضل.</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="urgencyLevel">درجة الاستعجال</label>
+                            <select class="form-control form-select" id="urgencyLevel" required>
+                                <option value="">اختر درجة الاستعجال</option>
+                                <option value="low">منخفض</option>
+                                <option value="medium">متوسط</option>
+                                <option value="high">مرتفع</option>
+                                <option value="critical">حرج</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="familyMembers">عدد أفراد الأسرة</label>
+                            <input type="number" class="form-control" id="familyMembers" min="1" max="20" placeholder="أدخل عدد أفراد أسرتك" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="contactInfo">معلومات التواصل</label>
+                            <input type="text" class="form-control" id="contactInfo" placeholder="رقم الهاتف أو البريد الإلكتروني" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <i class="fas fa-paper-plane"></i> تقديم الطلب
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>انضم إلى رحلة العطاء</h2>
+                <p>ساهم في نشر الخير وزيادة الوعي من خلال الإعلانات المؤثرة التي تدعم القضايا الإنسانية</p>
+                <div class="cta-buttons">
+                    <a href="create-campaign.html" class="btn btn-white btn-large"><i class="fas fa-heart"></i> إنشاء حملة</a>
+                    <a href="contact.html" class="btn btn-transparent btn-large"><i class="fas fa-question-circle"></i> احصل على مساعدة</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>منصة يد العون</h3>
+                    <p>منصة تبرعات إلكترونية تهدف إلى ربط المحتاجين بالمتبرعين بطريقة آمنة وشفافة، لتجعل من العطاء تجربة مؤثرة وممتعة.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                        <li><a href="campaigns.html"><i class="fas fa-chevron-left"></i> الحملات</a></li>
+                        <li><a href="tracking.html"><i class="fas fa-chevron-left"></i> تتبع التبرعات</a></li>
+                        <li><a href="create-campaign.html"><i class="fas fa-chevron-left"></i> إنشاء حملة</a></li>
+                        <li><a href="advertisements.html"><i class="fas fa-chevron-left"></i> الإعلانات</a></li>
+                        <li><a href="beneficiary.html"><i class="fas fa-chevron-left"></i> المتبرعين</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>مجالات العطاء</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> التعليم</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> الصحة</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> الإغاثة</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> الإسكان</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> التنمية</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>اتصل بنا</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +966 12 345 6789</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> info@yad-alawn.com</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> من الأحد إلى الخميس: 8 ص - 5 م</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة &copy; 2023 منصة يد العون</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.style.background = 'rgba(255, 255, 255, 0.98)';
+                    header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+                } else {
+                    header.style.background = 'rgba(255, 255, 255, 0.95)';
+                    header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.08)';
+                }
+            });
+            
+            // Handle assistance request form submission
+            const assistanceRequestForm = document.getElementById('assistanceRequestForm');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            assistanceRequestForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Hide previous messages
+                successMessage.style.display = 'none';
+                errorMessage.style.display = 'none';
+                
+                // Basic form validation
+                const requestType = document.getElementById('requestType').value;
+                const requestTitle = document.getElementById('requestTitle').value;
+                const requestDescription = document.getElementById('requestDescription').value;
+                const urgencyLevel = document.getElementById('urgencyLevel').value;
+                const familyMembers = document.getElementById('familyMembers').value;
+                const contactInfo = document.getElementById('contactInfo').value;
+                
+                if (!requestType || !requestTitle || !requestDescription || !urgencyLevel || !familyMembers || !contactInfo) {
+                    errorMessage.style.display = 'block';
+                    return;
+                }
+                
+                // Simulate form submission
+                console.log('طلب مساعدة جديد:', {
+                    type: requestType,
+                    title: requestTitle,
+                    description: requestDescription,
+                    urgency: urgencyLevel,
+                    familyMembers: familyMembers,
+                    contact: contactInfo
+                });
+                
+                // Show success message
+                successMessage.style.display = 'block';
+                
+                // Reset form
+                assistanceRequestForm.reset();
+                
+                // Scroll to success message
+                successMessage.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Handle campaign application buttons
+            const applyButtons = document.querySelectorAll('.campaign-actions .btn-primary');
+            applyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const campaignTitle = this.closest('.campaign-card').querySelector('.campaign-title').textContent;
+                    alert(`تم تقديم طلبك للانضمام إلى حملة "${campaignTitle}" بنجاح! سيتم مراجعة طلبك من قبل الإدارة.`);
+                });
+            });
+            
+            // Handle campaign details buttons
+            const detailsButtons = document.querySelectorAll('.campaign-actions .btn-outline');
+            detailsButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const campaignTitle = this.closest('.campaign-card').querySelector('.campaign-title').textContent;
+                    alert(`جارٍ تحميل تفاصيل حملة "${campaignTitle}"...`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

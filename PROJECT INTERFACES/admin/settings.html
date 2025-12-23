@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإعدادات - نظام إدارة التبرعات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2E86AB;
+            --secondary: #A23B72;
+            --accent: #F18F01;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --danger: #F44336;
+            --light: #F7F9FC;
+            --dark: #2B2D42;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            display: flex;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background-color: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            height: 100vh;
+            position: fixed;
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+        
+        .logo {
+            text-align: center;
+            padding: 0 20px 20px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+        
+        .logo h2 {
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-bottom: 5px;
+        }
+        
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--dark);
+            transition: background 0.3s;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background-color: rgba(46, 134, 171, 0.1);
+            color: var(--primary);
+            border-right: 3px solid var(--primary);
+        }
+        
+        .nav-links i {
+            margin-left: 10px;
+            font-size: 18px;
+        }
+        
+        .main-content {
+            flex: 1;
+            margin-right: 250px;
+            padding: 20px;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .settings-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+        
+        .settings-sidebar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+        }
+        
+        .settings-tabs {
+            list-style: none;
+        }
+        
+        .settings-tabs li {
+            margin-bottom: 10px;
+        }
+        
+        .settings-tabs a {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: var(--dark);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .settings-tabs a:hover, .settings-tabs a.active {
+            background-color: rgba(46, 134, 171, 0.1);
+            color: var(--primary);
+        }
+        
+        .settings-tabs i {
+            margin-left: 10px;
+            font-size: 18px;
+        }
+        
+        .settings-content {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .settings-section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        input[type="url"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s;
+            box-sizing: border-box;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(46, 134, 171, 0.2);
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn i {
+            margin-left: 5px;
+        }
+        
+        .btn:hover {
+            background-color: #1a6a8a;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(46, 134, 171, 0.1);
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+        }
+        
+        .btn-danger:hover {
+            background-color: #d32f2f;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .message {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+            display: none;
+        }
+        
+        .success {
+            background-color: rgba(76, 175, 80, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+        
+        .error {
+            background-color: rgba(244, 67, 54, 0.1);
+            color: #f44336;
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+        
+        .info {
+            background-color: rgba(33, 150, 243, 0.1);
+            color: #2196F3;
+            border: 1px solid rgba(33, 150, 243, 0.3);
+        }
+        
+        .notification-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+        .system-info {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: var(--gray);
+        }
+        
+        .info-value {
+            color: var(--dark);
+        }
+        
+        .danger-zone {
+            border: 2px solid var(--danger);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            background-color: rgba(244, 67, 54, 0.05);
+        }
+        
+        .danger-zone .section-title {
+            color: var(--danger);
+            border-bottom-color: rgba(244, 67, 54, 0.3);
+        }
+        
+        .backup-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .backup-card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #eee;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .backup-card:hover {
+            border-color: var(--primary);
+            background-color: rgba(46, 134, 171, 0.05);
+        }
+        
+        .backup-card i {
+            font-size: 30px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .backup-card h4 {
+            margin-bottom: 5px;
+        }
+        
+        .backup-card p {
+            font-size: 14px;
+            color: var(--gray);
+        }
+        
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .payment-method {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-method.selected {
+            border-color: var(--primary);
+            background-color: rgba(46, 134, 171, 0.1);
+        }
+        
+        .payment-method i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            display: block;
+            color: var(--primary);
+        }
+        
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 70px;
+            }
+            
+            .sidebar .logo h2, .sidebar .nav-links span {
+                display: none;
+            }
+            
+            .sidebar .nav-links a {
+                justify-content: center;
+                padding: 15px;
+            }
+            
+            .sidebar .nav-links i {
+                margin-left: 0;
+            }
+            
+            .main-content {
+                margin-right: 70px;
+            }
+            
+            .settings-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .settings-sidebar {
+                order: 2;
+            }
+            
+            .settings-content {
+                order: 1;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <h2><i class="fas fa-cogs"></i> لوحة التحكم</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="admin-dashboard.html"><i class="fas fa-tachometer-alt"></i> <span>لوحة التحكم</span></a></li>
+            <li><a href="campaigns-management.html"><i class="fas fa-bullhorn"></i> <span>الحملات</span></a></li>
+            <li><a href="users-management.html"><i class="fas fa-users"></i> <span>المستخدمين</span></a></li>
+            <li><a href="reports.html"><i class="fas fa-chart-bar"></i> <span>التقارير</span></a></li>
+            <li><a href="advertisements-management.html"><i class="fas fa-ad"></i> <span>الإعلانات</span></a></li>
+            <li><a href="settings.html" class="active"><i class="fas fa-cog"></i> <span>الإعدادات</span></a></li>
+            <li><a href="index.html"><i class="fas fa-sign-out-alt"></i> <span>تسجيل الخروج</span></a></li>
+        </ul>
+    </div>
+    
+    <div class="main-content">
+        <div class="dashboard-header">
+            <h1>إعدادات النظام</h1>
+            <div class="user-info">
+                <div class="user-avatar">أ</div>
+                <div>
+                    <div>أحمد محمد</div>
+                    <div style="font-size: 12px; color: var(--gray);">مشرف</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="settings-container">
+            <div class="settings-sidebar">
+                <ul class="settings-tabs">
+                    <li><a href="#general" class="active"><i class="fas fa-cog"></i> الإعدادات العامة</a></li>
+                    <li><a href="#payment"><i class="fas fa-credit-card"></i> إعدادات الدفع</a></li>
+                    <li><a href="#notifications"><i class="fas fa-bell"></i> الإشعارات</a></li>
+                    <li><a href="#security"><i class="fas fa-shield-alt"></i> الأمان</a></li>
+                    <li><a href="#backup"><i class="fas fa-database"></i> النسخ الاحتياطي</a></li>
+                    <li><a href="#system"><i class="fas fa-info-circle"></i> معلومات النظام</a></li>
+                </ul>
+            </div>
+            
+            <div class="settings-content">
+                <div id="message" class="message"></div>
+                
+                <!-- قسم الإعدادات العامة -->
+                <div id="general" class="settings-section">
+                    <h2 class="section-title">الإعدادات العامة</h2>
+                    
+                    <form id="generalSettingsForm">
+                        <div class="form-group">
+                            <label for="siteName"><i class="fas fa-globe"></i> اسم الموقع</label>
+                            <input type="text" id="siteName" name="siteName" value="نظام إدارة التبرعات" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="siteDescription"><i class="fas fa-align-left"></i> وصف الموقع</label>
+                            <textarea id="siteDescription" name="siteDescription" placeholder="وصف مختصر عن النظام">منصة إلكترونية متكاملة لإدارة التبرعات والحملات الخيرية</textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="siteEmail"><i class="fas fa-envelope"></i> البريد الإلكتروني للموقع</label>
+                            <input type="email" id="siteEmail" name="siteEmail" value="info@donationsystem.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="sitePhone"><i class="fas fa-phone"></i> هاتف الموقع</label>
+                            <input type="text" id="sitePhone" name="sitePhone" value="+966512345678">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="siteAddress"><i class="fas fa-map-marker-alt"></i> عنوان الموقع</label>
+                            <textarea id="siteAddress" name="siteAddress" placeholder="العوان الكامل للموقع">الرياض، المملكة العربية السعودية</textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="defaultCurrency"><i class="fas fa-money-bill-wave"></i> العملة الافتراضية</label>
+                            <select id="defaultCurrency" name="defaultCurrency" required>
+                                <option value="SAR" selected>ريال سعودي (SAR)</option>
+                                <option value="USD">دولار أمريكي (USD)</option>
+                                <option value="EUR">يورو (EUR)</option>
+                                <option value="AED">درهم إماراتي (AED)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="timezone"><i class="fas fa-clock"></i> المنطقة الزمنية</label>
+                            <select id="timezone" name="timezone" required>
+                                <option value="+3" selected>توقيت الرياض (UTC+3)</option>
+                                <option value="+4">توقيت دبي (UTC+4)</option>
+                                <option value="+2">توقيت القاهرة (UTC+2)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="language"><i class="fas fa-language"></i> اللغة الافتراضية</label>
+                            <select id="language" name="language" required>
+                                <option value="ar" selected>العربية</option>
+                                <option value="en">English</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline">إلغاء</button>
+                            <button type="submit" class="btn">حفظ التغييرات</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- قسم إعدادات الدفع -->
+                <div id="payment" class="settings-section" style="display: none;">
+                    <h2 class="section-title">إعدادات الدفع</h2>
+                    
+                    <form id="paymentSettingsForm">
+                        <div class="form-group">
+                            <label>طرق الدفع المتاحة</label>
+                            <div class="payment-methods">
+                                <div class="payment-method selected">
+                                    <i class="fab fa-cc-visa"></i>
+                                    <div>بطاقات الائتمان</div>
+                                </div>
+                                <div class="payment-method selected">
+                                    <i class="fas fa-university"></i>
+                                    <div>التحويل البنكي</div>
+                                </div>
+                                <div class="payment-method">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <div>المحفظة الإلكترونية</div>
+                                </div>
+                                <div class="payment-method selected">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    <div>الدفع النقدي</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="minDonationAmount"><i class="fas fa-money-bill"></i> أقل مبلغ للتبرع (ر.س)</label>
+                            <input type="number" id="minDonationAmount" name="minDonationAmount" value="10" min="1" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="maxDonationAmount"><i class="fas fa-money-bill-wave"></i> أعلى مبلغ للتبرع (ر.س)</label>
+                            <input type="number" id="maxDonationAmount" name="maxDonationAmount" value="100000" min="1" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="taxPercentage"><i class="fas fa-percentage"></i> نسبة الضريبة (%)</label>
+                            <input type="number" id="taxPercentage" name="taxPercentage" value="15" min="0" max="100" step="0.1">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="paymentTimeout"><i class="fas fa-hourglass-half"></i> مهلة إتمام الدفع (دقيقة)</label>
+                            <input type="number" id="paymentTimeout" name="paymentTimeout" value="30" min="5" max="120" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="autoApproveDonations"><i class="fas fa-check-circle"></i> الموافقة التلقائية على التبرعات</label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="autoApproveDonations" name="autoApproveDonations" checked>
+                                <span class="slider"></span>
+                            </label>
+                            <div style="font-size: 14px; color: var(--gray); margin-top: 5px;">الموافقة تلقائيًا على التبرعات دون مراجعة</div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline">إلغاء</button>
+                            <button type="submit" class="btn">حفظ التغييرات</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- قسم الإشعارات -->
+                <div id="notifications" class="settings-section" style="display: none;">
+                    <h2 class="section-title">إعدادات الإشعارات</h2>
+                    
+                    <div class="notification-item">
+                        <div>
+                            <div style="font-weight: 600;">إشعارات البريد الإلكتروني</div>
+                            <div style="font-size: 14px; color: var(--gray);">إرسال إشعارات على البريد الإلكتروني</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="notification-item">
+                        <div>
+                            <div style="font-weight: 600;">إشعارات التبرعات الجديدة</div>
+                            <div style="font-size: 14px; color: var(--gray);">إشعارات عند استلام تبرعات جديدة</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="notification-item">
+                        <div>
+                            <div style="font-weight: 600;">إشعارات الحملات الجديدة</div>
+                            <div style="font-size: 14px; color: var(--gray);">إشعارات عند إنشاء حملات جديدة</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="notification-item">
+                        <div>
+                            <div style="font-weight: 600;">إشعارات المستخدمين الجدد</div>
+                            <div style="font-size: 14px; color: var(--gray);">إشعارات عند تسجيل مستخدمين جدد</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="notification-item">
+                        <div>
+                            <div style="font-weight: 600;">إشعارات التقارير الشهرية</div>
+                            <div style="font-size: 14px; color: var(--gray);">إرسال تقارير شهرية عن أداء النظام</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="notification-item">
+                        <div>
+                            <div style="font-weight: 600;">إشعارات الأعطال</div>
+                            <div style="font-size: 14px; color: var(--gray);">إشعارات فورية عند حدوث أعطال في النظام</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline">إعادة التعيين</button>
+                        <button type="button" class="btn">حفظ التغييرات</button>
+                    </div>
+                </div>
+                
+                <!-- قسم الأمان -->
+                <div id="security" class="settings-section" style="display: none;">
+                    <h2 class="section-title">إعدادات الأمان</h2>
+                    
+                    <form id="securitySettingsForm">
+                        <div class="form-group">
+                            <label for="sessionTimeout"><i class="fas fa-clock"></i> مدة الجلسة (دقيقة)</label>
+                            <input type="number" id="sessionTimeout" name="sessionTimeout" value="60" min="15" max="480" required>
+                            <div style="font-size: 14px; color: var(--gray); margin-top: 5px;">مدة بقاء المستخدم مسجلاً دون نشاط</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="maxLoginAttempts"><i class="fas fa-user-lock"></i> الحد الأقصى لمحاولات تسجيل الدخول</label>
+                            <input type="number" id="maxLoginAttempts" name="maxLoginAttempts" value="5" min="3" max="10" required>
+                            <div style="font-size: 14px; color: var(--gray); margin-top: 5px;">عدد المحاولات المسموح بها قبل قفل الحساب</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="passwordExpiry"><i class="fas fa-key"></i> مدة صلاحية كلمة المرور (أيام)</label>
+                            <input type="number" id="passwordExpiry" name="passwordExpiry" value="90" min="30" max="365" required>
+                            <div style="font-size: 14px; color: var(--gray); margin-top: 5px;">عدد الأيام قبل انتهاء صلاحية كلمة المرور</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="twoFactorAuth"><i class="fas fa-mobile-alt"></i> المصادقة الثنائية</label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="twoFactorAuth" name="twoFactorAuth">
+                                <span class="slider"></span>
+                            </label>
+                            <div style="font-size: 14px; color: var(--gray); margin-top: 5px;">تفعيل المصادقة الثنائية لجميع المستخدمين</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ipWhitelist"><i class="fas fa-network-wired"></i> قائمة IP المسموح بها</label>
+                            <textarea id="ipWhitelist" name="ipWhitelist" placeholder="أدخل عناوين IP مفصولة بفاصلة">192.168.1.1, 10.0.0.1</textarea>
+                            <div style="font-size: 14px; color: var(--gray); margin-top: 5px;">عنواين IP المسموح لها بالوصول لوحة التحكم (اترك فارغًا للسماح للجميع)</div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline">إلغاء</button>
+                            <button type="submit" class="btn">حفظ التغييرات</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- قسم النسخ الاحتياطي -->
+                <div id="backup" class="settings-section" style="display: none;">
+                    <h2 class="section-title">النسخ الاحتياطي</h2>
+                    
+                    <div class="backup-options">
+                        <div class="backup-card" onclick="createBackup('full')">
+                            <i class="fas fa-database"></i>
+                            <h4>نسخ كامل</h4>
+                            <p>نسخ كامل لقاعدة البيانات والملفات</p>
+                        </div>
+                        
+                        <div class="backup-card" onclick="createBackup('database')">
+                            <i class="fas fa-table"></i>
+                            <h4>نسخ قاعدة البيانات</h4>
+                            <p>نسخ قاعدة البيانات فقط</p>
+                        </div>
+                        
+                        <div class="backup-card" onclick="createBackup('files')">
+                            <i class="fas fa-file"></i>
+                            <h4>نسخ الملفات</h4>
+                            <p>نسخ الملفات والمرفقات فقط</p>
+                        </div>
+                    </div>
+                    
+                    <div class="system-info">
+                        <h4 style="margin-bottom: 15px;">النسخ الاحتياطية الأخيرة</h4>
+                        <div class="info-item">
+                            <span class="info-label">آخر نسخ كامل</span>
+                            <span class="info-value">15/03/2023 10:30</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">حجم النسخ الاحتياطي</span>
+                            <span class="info-value">245 MB</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">التكرار التلقائي</span>
+                            <span class="info-value">أسبوعي</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label for="autoBackup"><i class="fas fa-robot"></i> النسخ الاحتياطي التلقائي</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="autoBackup" name="autoBackup" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <div style="font-size: 14px; color: var(--gray); margin-top: 5px;">تفعيل النسخ الاحتياطي التلقائي للنظام</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="backupFrequency"><i class="fas fa-sync-alt"></i> تكرار النسخ الاحتياطي</label>
+                        <select id="backupFrequency" name="backupFrequency" required>
+                            <option value="daily">يومي</option>
+                            <option value="weekly" selected>أسبوعي</option>
+                            <option value="monthly">شهري</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline">استعادة نسخة</button>
+                        <button type="button" class="btn">حفظ الإعدادات</button>
+                    </div>
+                </div>
+                
+                <!-- قسم معلومات النظام -->
+                <div id="system" class="settings-section" style="display: none;">
+                    <h2 class="section-title">معلومات النظام</h2>
+                    
+                    <div class="system-info">
+                        <div class="info-item">
+                            <span class="info-label">إصدار النظام</span>
+                            <span class="info-value">v2.1.0</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">تاريخ التثبيت</span>
+                            <span class="info-value">15/01/2023</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">آخر تحديث</span>
+                            <span class="info-value">10/03/2023</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">نظام التشغيل</span>
+                            <span class="info-value">Linux Ubuntu 20.04</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">سعة التخزين</span>
+                            <span class="info-value">15.2 GB / 50 GB</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">ذاكرة الخادم</span>
+                            <span class="info-value">2.1 GB / 4 GB</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">وقت التشغيل</span>
+                            <span class="info-value">45 يوم, 12 ساعة</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">عدد المستخدمين</span>
+                            <span class="info-value">1,847</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">عدد الحملات</span>
+                            <span class="info-value">24</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">إجمالي التبرعات</span>
+                            <span class="info-value">1,245,800 ر.س</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline">فحص التحديثات</button>
+                        <button type="button" class="btn">تحديث النظام</button>
+                    </div>
+                    
+                    <div class="danger-zone">
+                        <h2 class="section-title">منطقة الخطر</h2>
+                        <p style="margin-bottom: 15px; color: var(--danger);">هذه الإجراءات لا يمكن التراجع عنها. كن حذرًا عند استخدامها.</p>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" onclick="clearCache()">مسح الذاكرة المؤقتة</button>
+                            <button type="button" class="btn btn-outline" onclick="resetSettings()">استعادة الإعدادات الافتراضية</button>
+                            <button type="button" class="btn btn-danger" onclick="showReinstallModal()">إعادة تثبيت النظام</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Tab switching functionality
+        document.querySelectorAll('.settings-tabs a').forEach(tab => {
+            tab.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all tabs
+                document.querySelectorAll('.settings-tabs a').forEach(t => t.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all sections
+                document.querySelectorAll('.settings-section').forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                // Show the selected section
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).style.display = 'block';
+            });
+        });
+        
+        // Payment method selection
+        document.querySelectorAll('.payment-method').forEach(method => {
+            method.addEventListener('click', function() {
+                this.classList.toggle('selected');
+            });
+        });
+        
+        // Handle general settings form submission
+        document.getElementById('generalSettingsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const messageDiv = document.getElementById('message');
+            
+            messageDiv.textContent = 'تم حفظ الإعدادات العامة بنجاح';
+            messageDiv.className = 'message success';
+            messageDiv.style.display = 'block';
+            
+            setTimeout(function() {
+                messageDiv.style.display = 'none';
+            }, 3000);
+        });
+        
+        // Handle payment settings form submission
+        document.getElementById('paymentSettingsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const messageDiv = document.getElementById('message');
+            
+            messageDiv.textContent = 'تم حفظ إعدادات الدفع بنجاح';
+            messageDiv.className = 'message success';
+            messageDiv.style.display = 'block';
+            
+            setTimeout(function() {
+                messageDiv.style.display = 'none';
+            }, 3000);
+        });
+        
+        // Handle security settings form submission
+        document.getElementById('securitySettingsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const messageDiv = document.getElementById('message');
+            
+            messageDiv.textContent = 'تم حفظ إعدادات الأمان بنجاح';
+            messageDiv.className = 'message success';
+            messageDiv.style.display = 'block';
+            
+            setTimeout(function() {
+                messageDiv.style.display = 'none';
+            }, 3000);
+        });
+        
+        // Backup functions
+        function createBackup(type) {
+            const messageDiv = document.getElementById('message');
+            const types = {
+                'full': 'كامل',
+                'database': 'قاعدة البيانات',
+                'files': 'الملفات'
+            };
+            
+            messageDiv.textContent = `جاري إنشاء نسخة احتياطية ${types[type]}...`;
+            messageDiv.className = 'message info';
+            messageDiv.style.display = 'block';
+            
+            setTimeout(function() {
+                messageDiv.textContent = `تم إنشاء النسخة الاحتياطية ${types[type]} بنجاح`;
+                messageDiv.className = 'message success';
+                
+                setTimeout(function() {
+                    messageDiv.style.display = 'none';
+                }, 3000);
+            }, 2000);
+        }
+        
+        // Danger zone functions
+        function clearCache() {
+            if (confirm('هل أنت متأكد من رغبتك في مسح الذاكرة المؤقتة؟')) {
+                const messageDiv = document.getElementById('message');
+                messageDiv.textContent = 'جاري مسح الذاكرة المؤقتة...';
+                messageDiv.className = 'message info';
+                messageDiv.style.display = 'block';
+                
+                setTimeout(function() {
+                    messageDiv.textContent = 'تم مسح الذاكرة المؤقتة بنجاح';
+                    messageDiv.className = 'message success';
+                    
+                    setTimeout(function() {
+                        messageDiv.style.display = 'none';
+                    }, 3000);
+                }, 1500);
+            }
+        }
+        
+        function resetSettings() {
+            if (confirm('هل أنت متأكد من رغبتك في استعادة الإعدادات الافتراضية؟ سيتم فقدان جميع التغييرات الحالية.')) {
+                const messageDiv = document.getElementById('message');
+                messageDiv.textContent = 'جاري استعادة الإعدادات الافتراضية...';
+                messageDiv.className = 'message info';
+                messageDiv.style.display = 'block';
+                
+                setTimeout(function() {
+                    messageDiv.textContent = 'تم استعادة الإعدادات الافتراضية بنجاح';
+                    messageDiv.className = 'message success';
+                    
+                    setTimeout(function() {
+                        messageDiv.style.display = 'none';
+                        location.reload();
+                    }, 3000);
+                }, 2000);
+            }
+        }
+        
+        function showReinstallModal() {
+            if (confirm('تحذير: هذا الإجراء سيعيد تثبيت النظام بالكامل وسيؤدي إلى فقدان جميع البيانات. هل أنت متأكد تمامًا؟')) {
+                if (confirm('هذا الإجراء لا يمكن التراجع عنه. الرجاء التأكد مرة أخرى.')) {
+                    const messageDiv = document.getElementById('message');
+                    messageDiv.textContent = 'جاري إعادة تثبيت النظام...';
+                    messageDiv.className = 'message error';
+                    messageDiv.style.display = 'block';
+                    
+                    // In a real application, this would trigger a reinstallation process
+                    setTimeout(function() {
+                        alert('تم بدء عملية إعادة التثبيت. سيتم إعادة توجيهك إلى صفحة التثبيت.');
+                        window.location.href = 'install.html';
+                    }, 3000);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

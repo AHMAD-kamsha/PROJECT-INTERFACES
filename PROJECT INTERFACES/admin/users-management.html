@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المستخدمين - نظام إدارة التبرعات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2E86AB;
+            --secondary: #A23B72;
+            --accent: #F18F01;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --danger: #F44336;
+            --light: #F7F9FC;
+            --dark: #2B2D42;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            display: flex;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background-color: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            height: 100vh;
+            position: fixed;
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+        
+        .logo {
+            text-align: center;
+            padding: 0 20px 20px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+        
+        .logo h2 {
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-bottom: 5px;
+        }
+        
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--dark);
+            transition: background 0.3s;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background-color: rgba(46, 134, 171, 0.1);
+            color: var(--primary);
+            border-right: 3px solid var(--primary);
+        }
+        
+        .nav-links i {
+            margin-left: 10px;
+            font-size: 18px;
+        }
+        
+        .main-content {
+            flex: 1;
+            margin-right: 250px;
+            padding: 20px;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .search-bar {
+            display: flex;
+            margin-bottom: 20px;
+            max-width: 400px;
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px 0 0 8px;
+            font-size: 16px;
+        }
+        
+        .search-bar button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+        }
+        
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .users-table {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #1a6a8a;
+        }
+        
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 14px;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(46, 134, 171, 0.1);
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+        }
+        
+        .btn-danger:hover {
+            background-color: #d32f2f;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-active {
+            background-color: rgba(76, 175, 80, 0.1);
+            color: var(--success);
+        }
+        
+        .status-inactive {
+            background-color: rgba(244, 67, 54, 0.1);
+            color: var(--danger);
+        }
+        
+        .role-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .role-admin {
+            background-color: rgba(46, 134, 171, 0.1);
+            color: var(--primary);
+        }
+        
+        .role-donor {
+            background-color: rgba(161, 59, 114, 0.1);
+            color: var(--secondary);
+        }
+        
+        .role-beneficiary {
+            background-color: rgba(241, 143, 1, 0.1);
+            color: var(--accent);
+        }
+        
+        .action-btns {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 5px;
+            border-radius: 3px;
+            transition: background 0.3s;
+        }
+        
+        .edit-btn {
+            color: var(--primary);
+        }
+        
+        .delete-btn {
+            color: var(--danger);
+        }
+        
+        .toggle-btn {
+            color: var(--warning);
+        }
+        
+        .action-btn:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 5px;
+        }
+        
+        .pagination-btn {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: white;
+            cursor: pointer;
+        }
+        
+        .pagination-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 70px;
+            }
+            
+            .sidebar .logo h2, .sidebar .nav-links span {
+                display: none;
+            }
+            
+            .sidebar .nav-links a {
+                justify-content: center;
+                padding: 15px;
+            }
+            
+            .sidebar .nav-links i {
+                margin-left: 0;
+            }
+            
+            .main-content {
+                margin-right: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <h2><i class="fas fa-cogs"></i> لوحة التحكم</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="admin-dashboard.html"><i class="fas fa-tachometer-alt"></i> <span>لوحة التحكم</span></a></li>
+            <li><a href="campaigns-management.html"><i class="fas fa-bullhorn"></i> <span>الحملات</span></a></li>
+            <li><a href="users-management.html" class="active"><i class="fas fa-users"></i> <span>المستخدمين</span></a></li>
+            <li><a href="reports.html"><i class="fas fa-chart-bar"></i> <span>التقارير</span></a></li>
+            <li><a href="advertisements-management.html"><i class="fas fa-ad"></i> <span>الإعلانات</span></a></li>
+            <li><a href="settings.html"><i class="fas fa-cog"></i> <span>الإعدادات</span></a></li>
+            <li><a href="index.html"><i class="fas fa-sign-out-alt"></i> <span>تسجيل الخروج</span></a></li>
+        </ul>
+    </div>
+    
+    <div class="main-content">
+        <div class="dashboard-header">
+            <h1>إدارة المستخدمين</h1>
+            <div class="user-info">
+                <div class="user-avatar">أ</div>
+                <div>
+                    <div>أحمد محمد</div>
+                    <div style="font-size: 12px; color: var(--gray);">مشرف</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="search-bar">
+            <input type="text" placeholder="ابحث عن مستخدم...">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+        
+        <div class="filters">
+            <button class="filter-btn active">الكل</button>
+            <button class="filter-btn">مشرفون</button>
+            <button class="filter-btn">متبرعون</button>
+            <button class="filter-btn">مستفيدون</button>
+            <button class="filter-btn">نشط</button>
+            <button class="filter-btn">معطل</button>
+        </div>
+        
+        <div class="users-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>الإجراءات</th>
+                        <th>الحالة</th>
+                        <th>الدور</th>
+                        <th>تاريخ التسجيل</th>
+                        <th>البريد الإلكتروني</th>
+                        <th>اسم المستخدم</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="action-btns">
+                            <button class="action-btn edit-btn" title="تعديل" onclick="openEditUserModal(1)"><i class="fas fa-edit"></i></button>
+                            <button class="action-btn toggle-btn" title="تعطيل"><i class="fas fa-ban"></i></button>
+                            <button class="action-btn delete-btn" title="حذف"><i class="fas fa-trash"></i></button>
+                        </td>
+                        <td><span class="status-badge status-active">نشط</span></td>
+                        <td><span class="role-badge role-admin">مشرف</span></td>
+                        <td>15/01/2023</td>
+                        <td>admin@example.com</td>
+                        <td>أحمد محمد</td>
+                    </tr>
+                    <tr>
+                        <td class="action-btns">
+                            <button class="action-btn edit-btn" title="تعديل" onclick="openEditUserModal(2)"><i class="fas fa-edit"></i></button>
+                            <button class="action-btn toggle-btn" title="تفعيل"><i class="fas fa-check"></i></button>
+                            <button class="action-btn delete-btn" title="حذف"><i class="fas fa-trash"></i></button>
+                        </td>
+                        <td><span class="status-badge status-inactive">معطل</span></td>
+                        <td><span class="role-badge role-donor">متبرع</span></td>
+                        <td>20/02/2023</td>
+                        <td>mohamed@example.com</td>
+                        <td>محمد أحمد</td>
+                    </tr>
+                    <tr>
+                        <td class="action-btns">
+                            <button class="action-btn edit-btn" title="تعديل" onclick="openEditUserModal(3)"><i class="fas fa-edit"></i></button>
+                            <button class="action-btn toggle-btn" title="تعطيل"><i class="fas fa-ban"></i></button>
+                            <button class="action-btn delete-btn" title="حذف"><i class="fas fa-trash"></i></button>
+                        </td>
+                        <td><span class="status-badge status-active">نشط</span></td>
+                        <td><span class="role-badge role-donor">متبرع</span></td>
+                        <td>05/03/2023</td>
+                        <td>fatima@example.com</td>
+                        <td>فاطمة خالد</td>
+                    </tr>
+                    <tr>
+                        <td class="action-btns">
+                            <button class="action-btn edit-btn" title="تعديل" onclick="openEditUserModal(4)"><i class="fas fa-edit"></i></button>
+                            <button class="action-btn toggle-btn" title="تعطيل"><i class="fas fa-ban"></i></button>
+                            <button class="action-btn delete-btn" title="حذف"><i class="fas fa-trash"></i></button>
+                        </td>
+                        <td><span class="status-badge status-active">نشط</span></td>
+                        <td><span class="role-badge role-beneficiary">مستفيد</span></td>
+                        <td>10/03/2023</td>
+                        <td>saeed@example.com</td>
+                        <td>سعيد عبدالله</td>
+                    </tr>
+                    <tr>
+                        <td class="action-btns">
+                            <button class="action-btn edit-btn" title="تعديل" onclick="openEditUserModal(5)"><i class="fas fa-edit"></i></button>
+                            <button class="action-btn toggle-btn" title="تعطيل"><i class="fas fa-ban"></i></button>
+                            <button class="action-btn delete-btn" title="حذف"><i class="fas fa-trash"></i></button>
+                        </td>
+                        <td><span class="status-badge status-active">نشط</span></td>
+                        <td><span class="role-badge role-donor">متبرع</span></td>
+                        <td>12/03/2023</td>
+                        <td>nora@example.com</td>
+                        <td>نورة سالم</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="pagination">
+                <button class="pagination-btn active">1</button>
+                <button class="pagination-btn">2</button>
+                <button class="pagination-btn">3</button>
+                <button class="pagination-btn">></button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal for editing user -->
+    <div class="modal" id="editUserModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>تعديل بيانات المستخدم</h2>
+                <button class="close-modal" onclick="closeEditUserModal()">&times;</button>
+            </div>
+            <form id="editUserForm">
+                <div class="form-group">
+                    <label for="editUserName">اسم المستخدم</label>
+                    <input type="text" id="editUserName" name="editUserName" required>
+                </div>
+                <div class="form-group">
+                    <label for="editUserEmail">البريد الإلكتروني</label>
+                    <input type="email" id="editUserEmail" name="editUserEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="editUserRole">الدور</label>
+                    <select id="editUserRole" name="editUserRole" required>
+                        <option value="admin">مشرف</option>
+                        <option value="donor">متبرع</option>
+                        <option value="beneficiary">مستفيد</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editUserStatus">الحالة</label>
+                    <select id="editUserStatus" name="editUserStatus" required>
+                        <option value="active">نشط</option>
+                        <option value="inactive">معطل</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeEditUserModal()">إلغاء</button>
+                    <button type="submit" class="btn">حفظ التغييرات</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Function to open edit user modal
+        function openEditUserModal(userId) {
+            // In a real app, we would fetch user data from an API
+            const userData = {
+                1: {
+                    name: "أحمد محمد",
+                    email: "admin@example.com",
+                    role: "admin",
+                    status: "active"
+                },
+                2: {
+                    name: "محمد أحمد",
+                    email: "mohamed@example.com",
+                    role: "donor",
+                    status: "inactive"
+                },
+                3: {
+                    name: "فاطمة خالد",
+                    email: "fatima@example.com",
+                    role: "donor",
+                    status: "active"
+                },
+                4: {
+                    name: "سعيد عبدالله",
+                    email: "saeed@example.com",
+                    role: "beneficiary",
+                    status: "active"
+                },
+                5: {
+                    name: "نورة سالم",
+                    email: "nora@example.com",
+                    role: "donor",
+                    status: "active"
+                }
+            };
+            
+            const user = userData[userId];
+            if (user) {
+                document.getElementById('editUserName').value = user.name;
+                document.getElementById('editUserEmail').value = user.email;
+                document.getElementById('editUserRole').value = user.role;
+                document.getElementById('editUserStatus').value = user.status;
+                
+                document.getElementById('editUserModal').style.display = 'flex';
+            }
+        }
+        
+        // Function to close edit user modal
+        function closeEditUserModal() {
+            document.getElementById('editUserModal').style.display = 'none';
+        }
+        
+        // Handle form submission
+        document.getElementById('editUserForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // In a real app, we would send the updated data to an API
+            alert('تم حفظ التغييرات بنجاح');
+            closeEditUserModal();
+        });
+        
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modal = document.getElementById('editUserModal');
+            if (event.target === modal) {
+                closeEditUserModal();
+            }
+        }
+        
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                // In a real app, we would filter the table data here
+            });
+        });
+    </script>
+</body>
+</html>

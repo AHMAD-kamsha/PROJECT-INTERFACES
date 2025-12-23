@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي - نظام إدارة التبرعات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2E86AB;
+            --secondary: #A23B72;
+            --accent: #F18F01;
+            --success: #4CAF50;
+            --light: #F7F9FC;
+            --dark: #2B2D42;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo h2 {
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-links a i {
+            margin-left: 5px;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-actions a {
+            margin-left: 15px;
+            text-decoration: none;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-actions a i {
+            margin-left: 5px;
+        }
+        
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn i {
+            margin-left: 5px;
+        }
+        
+        .btn:hover {
+            background-color: #1a6a8a;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(46, 134, 171, 0.1);
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .profile-header {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .profile-info {
+            flex: 1;
+        }
+        
+        .profile-name {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .profile-role {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .profile-bio {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .profile-stats {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: var(--gray);
+        }
+        
+        .profile-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .profile-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 20px;
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: var(--gray);
+        }
+        
+        .info-value {
+            color: var(--dark);
+        }
+        
+        .campaigns-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .campaign-card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid #eee;
+            transition: all 0.3s;
+        }
+        
+        .campaign-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .campaign-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        
+        .campaign-progress {
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background-color: #e9ecef;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: var(--accent);
+        }
+        
+        .campaign-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .badge-success {
+            background-color: rgba(76, 175, 80, 0.1);
+            color: var(--success);
+        }
+        
+        .badge-primary {
+            background-color: rgba(46, 134, 171, 0.1);
+            color: var(--primary);
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: rgba(46, 134, 171, 0.1);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            flex-shrink: 0;
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-title {
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+        
+        .activity-desc {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 5px;
+        }
+        
+        .activity-time {
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        .donation-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        
+        .donation-item:last-child {
+            border-bottom: none;
+        }
+        
+        .donation-campaign {
+            font-weight: 500;
+        }
+        
+        .donation-amount {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .donation-date {
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        @media (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-stats {
+                justify-content: center;
+            }
+            
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h2><i class="fas fa-hands-helping"></i> نظام التبرعات</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="home.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="donation-tracking.html"><i class="fas fa-chart-line"></i> تتبع التبرعات</a></li>
+                <li><a href="create-campaign.html"><i class="fas fa-plus-circle"></i> إنشاء حملة</a></li>
+                <li><a href="advertisements.html"><i class="fas fa-ad"></i> الإعلانات</a></li>
+            </ul>
+            <div class="user-actions">
+                <a href="user-settings.html"><i class="fas fa-user-cog"></i> حسابي</a>
+                <a href="index.html"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="profile-header">
+            <div class="profile-avatar">أ</div>
+            <div class="profile-info">
+                <h1 class="profile-name">أحمد محمد</h1>
+                <div class="profile-role">متبرع ومنشئ حملات</div>
+                <p class="profile-bio">أحب مساعدة الآخرين والمشاركة في الأعمال الخيرية. أسعى دائمًا إلى إحداث فرق إيجابي في حياة المحتاجين.</p>
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">24</div>
+                        <div class="stat-label">تبرع</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">حملة</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">18,500 ر.س</div>
+                        <div class="stat-label">إجمالي التبرعات</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">15</div>
+                        <div class="stat-label">متابع</div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-outline">
+                <i class="fas fa-user-plus"></i> متابعة
+            </button>
+        </div>
+        
+        <div class="profile-content">
+            <div class="profile-section">
+                <h2 class="section-title">معلومات المستخدم</h2>
+                
+                <div class="info-item">
+                    <span class="info-label">الاسم الكامل</span>
+                    <span class="info-value">أحمد محمد</span>
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-label">البريد الإلكتروني</span>
+                    <span class="info-value">ahmed@example.com</span>
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-label">رقم الهاتف</span>
+                    <span class="info-value">+966512345678</span>
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-label">البلد</span>
+                    <span class="info-value">المملكة العربية السعودية</span>
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-label">المدينة</span>
+                    <span class="info-value">الرياض</span>
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-label">تاريخ التسجيل</span>
+                    <span class="info-value">15 يناير 2023</span>
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-label">الحالة</span>
+                    <span class="info-value">
+                        <span class="badge badge-success">نشط</span>
+                    </span>
+                </div>
+            </div>
+            
+            <div class="profile-section">
+                <h2 class="section-title">آخر التبرعات</h2>
+                
+                <div class="donation-item">
+                    <div>
+                        <div class="donation-campaign">توفير التعليم للأطفال المحتاجين</div>
+                        <div class="donation-date">15 مارس 2023</div>
+                    </div>
+                    <div class="donation-amount">500 ر.س</div>
+                </div>
+                
+                <div class="donation-item">
+                    <div>
+                        <div class="donation-campaign">بناء مسجد في القرية</div>
+                        <div class="donation-date">8 مارس 2023</div>
+                    </div>
+                    <div class="donation-amount">1,000 ر.س</div>
+                </div>
+                
+                <div class="donation-item">
+                    <div>
+                        <div class="donation-campaign">مساعدة الأسر المتضررة من الفيضانات</div>
+                        <div class="donation-date">28 فبراير 2023</div>
+                    </div>
+                    <div class="donation-amount">200 ر.س</div>
+                </div>
+                
+                <div class="donation-item">
+                    <div>
+                        <div class="donation-campaign">توفير التعليم للأطفال المحتاجين</div>
+                        <div class="donation-date">15 فبراير 2023</div>
+                    </div>
+                    <div class="donation-amount">500 ر.س</div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 15px;">
+                    <button class="btn btn-outline">
+                        <i class="fas fa-list"></i> عرض الكل
+                    </button>
+                </div>
+            </div>
+            
+            <div class="profile-section">
+                <h2 class="section-title">الحملات المنشأة</h2>
+                
+                <div class="campaigns-grid">
+                    <div class="campaign-card">
+                        <div class="campaign-title">توفير التعليم للأطفال المحتاجين</div>
+                        <div class="campaign-progress">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        <div class="campaign-stats">
+                            <span>65%</span>
+                            <span>65,000 / 100,000 ر.س</span>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <span class="badge badge-primary">نشطة</span>
+                        </div>
+                    </div>
+                    
+                    <div class="campaign-card">
+                        <div class="campaign-title">مساعدة عائلة متضررة</div>
+                        <div class="campaign-progress">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="campaign-stats">
+                            <span>100%</span>
+                            <span>50,000 / 50,000 ر.س</span>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <span class="badge badge-success">مكتملة</span>
+                        </div>
+                    </div>
+                    
+                    <div class="campaign-card">
+                        <div class="campaign-title">توفير مياه شرب نظيفة</div>
+                        <div class="campaign-progress">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 30%"></div>
+                            </div>
+                        </div>
+                        <div class="campaign-stats">
+                            <span>30%</span>
+                            <span>15,000 / 50,000 ر.س</span>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <span class="badge badge-primary">نشطة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="profile-section">
+                <h2 class="section-title">النشاطات الحديثة</h2>
+                
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-donate"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-title">تبرع جديد</div>
+                        <div class="activity-desc">تبرع بمبلغ 500 ر.س لحملة "توفير التعليم للأطفال المحتاجين"</div>
+                        <div class="activity-time">منذ 3 أيام</div>
+                    </div>
+                </div>
+                
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-title">حملة جديدة</div>
+                        <div class="activity-desc">أنشأ حملة جديدة "توفير مياه شرب نظيفة"</div>
+                        <div class="activity-time">منذ أسبوع</div>
+                    </div>
+                </div>
+                
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-share"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-title">مشاركة حملة</div>
+                        <div class="activity-desc">شارك حملة "بناء مسجد في القرية" على وسائل التواصل</div>
+                        <div class="activity-time">منذ أسبوع</div>
+                    </div>
+                </div>
+                
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-comment"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-title">تعليق جديد</div>
+                        <div class="activity-desc">أضاف تعليقًا على حملة "مساعدة الأسر المتضررة"</div>
+                        <div class="activity-time">منذ أسبوعين</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
