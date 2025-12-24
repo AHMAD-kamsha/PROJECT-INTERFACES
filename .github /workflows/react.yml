@@ -1,0 +1,16 @@
+name : moveline CI
+on:
+push:
+branches: ["main"]
+pull_request:
+branches: ["main"]
+jobs:
+build-and-test:
+runs-on: windows-latest
+
+- name: checkout source code
+  uses: action/checkout@v4 
+
+ -name: set up html
+  uses: antion/setup-html@v5
+  
